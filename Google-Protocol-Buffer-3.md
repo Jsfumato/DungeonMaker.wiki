@@ -108,3 +108,50 @@ cout << "E-mail: "
 
 ## proto3 소개
 가장 최신 버전인 프로토콜 버퍼 버전 3 (이하 proto3) [릴리즈](https://github.com/google/protobuf/releases)에는 프로토콜 버퍼 버전 2 (이하 proto2)에 존재하던 기능들을 제공할 뿐만 아니라, 지원되는 언어들이 몇 가지 추가되었습니다. Proto3에서는 프로토콜 버퍼 언어를 사용하는 것과 를 간략화했고, 
+
+
+
+
+
+
+
+
+==============================
+Introducing proto3
+
+Our most recent version 3 release introduces a new language version - Protocol Buffers language version 3 (aka proto3), as well as some new features in our existing language version (aka proto2). Proto3 simplifies the protocol buffer language, both for ease of use and to make it available in a wider range of programming languages: our current release lets you generate protocol buffer code in Java, C++, Python, Java Lite, Ruby, JavaScript, Objective-C, and C#. In addition you can generate proto3 code for Go using the latest Go protoc plugin, available from the golang/protobuf Github repository. More languages are in the pipeline.
+
+Note that the two language version APIs are not completely compatible. To avoid inconvenience to existing users, we will continue to support the previous language version in new protocol buffers releases.
+
+You can see the major differences from the current default version in the release notes and learn about proto3 syntax in the Proto3 Language Guide. Full documentation for proto3 is coming soon!
+
+(If the names proto2 and proto3 seem a little confusing, it's because when we originally open-sourced protocol buffers it was actually Google's second version of the language – also known as proto2. This is also why our open source version number started from v2.0.0).
+A bit of history
+
+Protocol buffers were initially developed at Google to deal with an index server request/response protocol. Prior to protocol buffers, there was a format for requests and responses that used hand marshalling/unmarshalling of requests and responses, and that supported a number of versions of the protocol. This resulted in some very ugly code, like:
+
+ if (version == 3) {
+   ...
+ } else if (version > 4) {
+   if (version == 5) {
+     ...
+   }
+   ...
+ }
+
+Explicitly formatted protocols also complicated the rollout of new protocol versions, because developers had to make sure that all servers between the originator of the request and the actual server handling the request understood the new protocol before they could flip a switch to start using the new protocol.
+
+Protocol buffers were designed to solve many of these problems:
+
+    New fields could be easily introduced, and intermediate servers that didn't need to inspect the data could simply parse it and pass through the data without needing to know about all the fields.
+    Formats were more self-describing, and could be dealt with from a variety of languages (C++, Java, etc.)
+
+However, users still needed to hand-write their own parsing code.
+
+As the system evolved, it acquired a number of other features and uses:
+
+    Automatically-generated serialization and deserialization code avoided the need for hand parsing.
+    In addition to being used for short-lived RPC (Remote Procedure Call) requests, people started to use protocol buffers as a handy self-describing format for storing data persistently (for example, in Bigtable).
+    Server RPC interfaces started to be declared as part of protocol files, with the protocol compiler generating stub classes that users could override with actual implementations of the server's interface.
+
+Protocol buffers are now Google's lingua franca for data – at time of writing, there are 48,162 different message types defined in the Google code tree across 12,183 .proto files. They're used both in RPC systems and for persistent storage of data in a variety of storage systems. 
