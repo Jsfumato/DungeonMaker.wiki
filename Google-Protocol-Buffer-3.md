@@ -31,3 +31,71 @@ message Person {
   repeated PhoneNumber phone = 4;
 }
 ```
+
+위의 예제에서 볼 수 있듯이, message의 포맷은 간단합니다. 각각의 message 타입은 고유 번호가 부여된 하나 또는 그 이상의 필드로 구성되며, 각각의 필드는 이름과 함께 integer, floating-point, boolean, string, raw byte, 또는 위에 나온 예제처럼 다른 프로토콜 버퍼 message 중 하나의 타입을 가질 수 있습니다. (위에서 볼 수 있듯이 message는 message 내에 계층적으로 정의될 수도 있습니다.) 각각의 field는 `optional`, `required`, 그리고 `repeated`로 정의될 수 있습니다. `.proto` 파일 작성법에 대한 더 자세한 정보는 [프로토콜 버퍼 가이드](https://developers.google.com/protocol-buffers/docs/proto)에서 확인할 수 있습니다.
+
+message들을 정의했다면, 프로토콜 버퍼 컴파일러를 실행해서 목표로 하는 언어에 맞춰진 데이터 접근 class들을 생성할 수 있습니다. 이 클래스들은 각각의 필드에 대한 접근자(accessor)들과, 구조화된 message 타입 <-> raw byte 로 전환시킬 수 있는 메소드들을 제공합니다. 예를 들어 당신이 사용하는 언어가 C++일 때 위의 예제를 컴파일한다면 `Person`이라고 불리는 클래스가 생성되게 됩니다. 이후 어플리케이션을 개발할 때 이 클래스를 사용하면 `Person` 프로토콜 버퍼 message를 populate하거나 직렬화하거나, 또는 retrieve할 수 있습니다. 코드로 작성하게 되면 다음과 같습니다.:
+
+```
+Person person;
+person.set_name("John Doe");
+person.set_id(1234);
+person.set_email("jdoe@example.com");
+fstream output("myfile", ios::out | ios::binary);
+person.SerializeToOstream(&output);
+```
+나중에, message를 읽어들이려면 다음과 같이 작성하면 됩니다:
+```
+fstream input("myfile", ios::in | ios::binary);
+Person person;
+person.ParseFromIstream(&input);
+cout << "Name: " << person.name() << endl;
+cout << "E-mail: " << person.email() << endl;
+```
+
+나중에 backwards 의존성을 해치지 않고도 message 구조에 새로운 field를 추가할 수 있습니다. 이전 binary는 데이터를 읽어들일 때 새로운 필드를 무시하도록 동작합니다. 따라서 만약 의사소통 프로토콜에 프로토콜 버퍼를 데이터 구조로써 사용하고 있다면, 이전의 코드를 망가뜨릴 걱정없이 기존 사용하던 프로토콜을 확장시킬 수 있습니다.
+
+생성된 프로토콜 버퍼 코드를 사용하는 것에 대한 완벽한 reference는 [API 레퍼런스 섹션](https://developers.google.com/protocol-buffers/docs/reference/overview)에서 찾아볼 수 있습니다. 프로토콜 버퍼 message들이 인코딩되는 원리는 [프로토콜 버퍼 인코딩](https://developers.google.com/protocol-buffers/docs/encoding) 페이지에서 확인할 수 있습니다.
+
+## XML을 사용하지 않는 이유
+프로토콜 버퍼는 XML을 직렬화 구조로 사용하는 것에 비해서 많은 이점이 있습니다.
+* 더 간단하고
+* 3 ~ 10배 작으면서
+* 20 ~ 100배 빠르고
+* 덜 애매모호하고 (더 직관적이고)
+* 프로그래밍할 때 더 쉽게 사용할 수 있습니다.
+
+예를 들어서 XML 파일에서 `name`과 `email` 데이터를 갖는 `person` 모델을 만들기 위해서는 다음과 같이 작성해야합니다:
+```
+<person>
+    <name>John Doe</name>
+    <email>jdoe@example.com</email>
+</person>
+```
+이와 동일한 프로토콜 버퍼 message는 다음과 같이 작성하면 됩니다:
+```
+# Textual representation of a protocol buffer.
+# This is *not* the binary format used on the wire.
+person {
+  name: "John Doe"
+  email: "jdoe@example.com"
+}
+```
+
+이 message가 프로토콜 버퍼 [바이너리 형태](https://developers.google.com/protocol-buffers/docs/encoding)(위의 텍스트 형태는 그저 디버깅하고 수정하기 편하게 하도록 사람이 보기 편하게 표현한 것입니다.)로 인코딩되면, 읽어들일 때 100-200 nanoseconds 정도 소요되며 길이가 28바이트 정도되는 배열이 됩니다. XML 버전은 공백을 제거했을 때 최소한 69바이트의 길이를 가지게되며, 읽어들일 때 5,000 ~ 10,000 nanoseconds 정도가 소요됩니다.
+
+또한 protocol buffer를 다루는 것이 훨씬 쉽습니다:
+```
+cout << "Name: " << person.name() << endl;
+cout << "E-mail: " << person.email() << endl;
+```
+XML을 사용할 때는 다음과 같이 코드를 작성해야 합니다:
+```
+cout << "Name: "
+     << person.getElementsByTagName("name")->item(0)->innerText()
+     << endl;
+cout << "E-mail: "
+     << person.getElementsByTagName("email")->item(0)->innerText()
+     << endl;
+```
+
