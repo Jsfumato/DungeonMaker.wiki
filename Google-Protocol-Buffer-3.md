@@ -99,3 +99,12 @@ cout << "E-mail: "
      << endl;
 ```
 
+그렇지만, protocol buffer가 XML보다 항상 나은 선택이라는 것은 아닙니다. 예를 들어서, 프로토콜 버퍼는 텍스트를 포함한 구조체를 쉽게 인터리브(interleave)할 수 없기 때문에 텍스트 기반의 문서를 만들기에 적합한 형태는 아닙니다. 덧붙여서, XML은 사람이 읽고 수정하기에 쉬운 반면에 프로토콜 버퍼는 최소한 그 native 형태에 한해서는 그렇지 않습니다. 또한 XML는 독립적으로 이해가 가능합니다(delf-describing)(?). 프로토콜 버퍼는 message 정의(.proto 파일)를 갖고 있을 때만 의미가 있습니다.
+
+## 딱 저를 위한 해결책같네요! 어디부터 시작하면 될까요?
+[패키지를 다운로드](https://developers.google.com/protocol-buffers/docs/downloads.html)하세요. 이 패키지는 Java, Python, 그리고 C++ 프로토콜 버퍼 컴파일러에 대한 완전한 코드를 포함하고 있을 뿐만 아니라, I/O과 테스트를 위한 클래스들도 포함하고 있습니다. 사용할 컴파일러를 빌드하고 설치하기 위해서는 `README` 파일의 설명을 읽고 따라하세요.
+
+준비가 완료된 후에는, 사용하는 언어에 맞는 [튜토리얼](https://developers.google.com/protocol-buffers/docs/tutorials)을 따라해보세요. 프로토콜 버퍼를 사용하는 간단한 애플리케이션을 만드는 과정을 하나하나 따라할 수 있습니다.
+
+## proto3 소개
+가장 최신 버전인 프로토콜 버퍼 버전 3 (이하 proto3) [릴리즈](https://github.com/google/protobuf/releases)에는 프로토콜 버퍼 버전 2 (이하 proto2)에 존재하던 기능들을 제공할 뿐만 아니라, 지원되는 언어들이 몇 가지 추가되었습니다. Proto3에서는 프로토콜 버퍼 언어를 사용하는 것과 를 간략화했고, 
