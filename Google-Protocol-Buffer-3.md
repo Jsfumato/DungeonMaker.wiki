@@ -107,21 +107,9 @@ cout << "E-mail: "
 준비가 완료된 후에는, 사용하는 언어에 맞는 [튜토리얼](https://developers.google.com/protocol-buffers/docs/tutorials)을 따라해보세요. 프로토콜 버퍼를 사용하는 간단한 애플리케이션을 만드는 과정을 하나하나 따라할 수 있습니다.
 
 ## proto3 소개
-가장 최신 버전인 프로토콜 버퍼 버전 3 (이하 proto3) [릴리즈](https://github.com/google/protobuf/releases)에는 프로토콜 버퍼 버전 2 (이하 proto2)에 존재하던 기능들을 제공할 뿐만 아니라, 지원되는 언어들이 몇 가지 추가되었습니다. Proto3에서는 프로토콜 버퍼 언어를 사용하는 것과 를 간략화했고, 
+가장 최신 버전인 프로토콜 버퍼 버전 3 (이하 proto3) [릴리즈](https://github.com/google/protobuf/releases)에는 프로토콜 버퍼 버전 2 (이하 proto2)에 존재하던 기능들을 제공할 뿐만 아니라, 지원되는 언어들이 몇 가지 추가되었습니다. 현재 릴리즈는 Java, C++, Python, Java Lite, Ruby, JavaScript, Objective-C, 그리고 C#을 지원합니다. 추가로 `golang/protobuf` Github에서 받을 수 있는 최신 Go protoc 플러그인을 사용하면 Go를 위한 proto3 코드를 만들 수도 있습니다. 현재도 더 많은 언어들에 대응할 수 있도록 준비 중입니다.
 
-
-
-
-
-
-
-
-==============================
-Introducing proto3
-
-Our most recent version 3 release introduces a new language version - Protocol Buffers language version 3 (aka proto3), as well as some new features in our existing language version (aka proto2). Proto3 simplifies the protocol buffer language, both for ease of use and to make it available in a wider range of programming languages: our current release lets you generate protocol buffer code in Java, C++, Python, Java Lite, Ruby, JavaScript, Objective-C, and C#. In addition you can generate proto3 code for Go using the latest Go protoc plugin, available from the golang/protobuf Github repository. More languages are in the pipeline.
-
-Note that the two language version APIs are not completely compatible. To avoid inconvenience to existing users, we will continue to support the previous language version in new protocol buffers releases.
+서로 다른 버전의 API들(역자 주 : proto2 proto3를 말하는 듯)이 완벽하게 호환되는 것은 아니라는 점을 알아주세요. 기존 유저들의 불편사항을 줄이기 위해서 우리는 이전 버전에서 제공하던 기능들을 새 프로토콜 버퍼 릴리즈에서도 여전히 지원할 예정입니다.
 
 You can see the major differences from the current default version in the release notes and learn about proto3 syntax in the Proto3 Language Guide. Full documentation for proto3 is coming soon!
 
