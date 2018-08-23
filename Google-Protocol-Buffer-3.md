@@ -107,25 +107,27 @@ cout << "E-mail: "
 준비가 완료된 후에는, 사용하는 언어에 맞는 [튜토리얼](https://developers.google.com/protocol-buffers/docs/tutorials)을 따라해보세요. 프로토콜 버퍼를 사용하는 간단한 애플리케이션을 만드는 과정을 하나하나 따라할 수 있습니다.
 
 ## proto3 소개
-가장 최신 버전인 프로토콜 버퍼 버전 3 (이하 proto3) [릴리즈](https://github.com/google/protobuf/releases)에는 프로토콜 버퍼 버전 2 (이하 proto2)에 존재하던 기능들을 제공할 뿐만 아니라, 지원되는 언어들이 몇 가지 추가되었습니다. 현재 릴리즈는 Java, C++, Python, Java Lite, Ruby, JavaScript, Objective-C, 그리고 C#을 지원합니다. 추가로 `golang/protobuf` Github에서 받을 수 있는 최신 Go protoc 플러그인을 사용하면 Go를 위한 proto3 코드를 만들 수도 있습니다. 현재도 더 많은 언어들에 대응할 수 있도록 준비 중입니다.
+가장 최신 버전인 프로토콜 버퍼 버전 3 (이하 proto3) [릴리즈](https://github.com/google/protobuf/releases)에는 프로토콜 버퍼 버전 2 (이하 proto2)에 존재하던 기능들을 제공할 뿐만 아니라, 지원되는 언어들이 몇 가지 추가되었습니다. 현재 릴리즈는 Java, C++, Python, Java Lite, Ruby, JavaScript, Objective-C, 그리고 C#을 지원합니다. 추가로 [golang/protobuf](https://github.com/golang/protobuf) Github에서 받을 수 있는 최신 Go protoc 플러그인을 사용하면 Go를 위한 proto3 코드를 만들 수도 있습니다. 현재도 더 많은 언어들에 대응할 수 있도록 준비 중입니다.
 
 서로 다른 버전의 API들(역자 주 : proto2 proto3를 말하는 듯)이 완벽하게 호환되는 것은 아니라는 점을 알아주세요. 기존 유저들의 불편사항을 줄이기 위해서 우리는 이전 버전에서 제공하던 기능들을 새 프로토콜 버퍼 릴리즈에서도 여전히 지원할 예정입니다.
 
-You can see the major differences from the current default version in the release notes and learn about proto3 syntax in the Proto3 Language Guide. Full documentation for proto3 is coming soon!
+[릴리즈 노트](https://github.com/google/protobuf/releases)에서는 최신 버전에서 변경된 점을 확인하실 수 있고, [Proto3 언어 가이드](https://developers.google.com/protocol-buffers/docs/proto3) 페이지에서는 proto3 문법에 대해서 공부하실 수 있습니다. proto3에 대한 전체 문서는 조만간 공개될 예정입니다.
 
-(If the names proto2 and proto3 seem a little confusing, it's because when we originally open-sourced protocol buffers it was actually Google's second version of the language – also known as proto2. This is also why our open source version number started from v2.0.0).
-A bit of history
+(구글이 처음으로 프로토콜 버퍼를 오픈소스화 했을 때, 실제로는 구글 내부적으로는 두번째 프로토콜 버퍼 버전이었기 때문에 첫 proto2, proto3 두 종류만 존재합니다. 이 때문에 오픈소스 버전의 넘버링이 v2.0.0으로 시작하는거죠.)
 
-Protocol buffers were initially developed at Google to deal with an index server request/response protocol. Prior to protocol buffers, there was a format for requests and responses that used hand marshalling/unmarshalling of requests and responses, and that supported a number of versions of the protocol. This resulted in some very ugly code, like:
+## 역사
+프로토콜 버퍼는 처음엔 구글에서 서버 요청/응답 프로토콜의 순서를 처리하기 위해 개발되었습니다. 처음의 프로토콜 버퍼는 요청과 응답을 마샬링/언마샬링하기 위해 사용되는 요청/응답의 포맷이었습니다. 다양한 버전의 프로토콜을 지원하도록 만들어졌습니다. 그 결과 다음과 같은, 아름답지 않은 코드가 만들어졌습니다 :
 
- if (version == 3) {
+```
+if (version == 3) {
    ...
- } else if (version > 4) {
+} else if (version > 4) {
    if (version == 5) {
      ...
    }
    ...
- }
+}
+```
 
 Explicitly formatted protocols also complicated the rollout of new protocol versions, because developers had to make sure that all servers between the originator of the request and the actual server handling the request understood the new protocol before they could flip a switch to start using the new protocol.
 
