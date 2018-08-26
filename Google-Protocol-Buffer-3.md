@@ -131,16 +131,15 @@ if (version == 3) {
 
 Explicitly formatted protocols also complicated the rollout of new protocol versions, because developers had to make sure that all servers between the originator of the request and the actual server handling the request understood the new protocol before they could flip a switch to start using the new protocol.
 
-Protocol buffers were designed to solve many of these problems:
+프로토콜 버퍼는 이런 많은 문제점들을 해결하도록 만들어졌습니다:
 
-    New fields could be easily introduced, and intermediate servers that didn't need to inspect the data could simply parse it and pass through the data without needing to know about all the fields.
-    Formats were more self-describing, and could be dealt with from a variety of languages (C++, Java, etc.)
+새로운 필드들은 쉽게 추가될 수 있으며, 중개 서버는 데이터를 검사할 필요 없이, 데이터의 모든 필드를 확인할 필요 없이 단순히 데이터를 파싱하여 넘겨줍니다. 포맷은 더 독립적으로 설명이 가능한 형태를 띄고 있으며, 여러 언어와 호환됩니다.(C++, Java 등)
 
-However, users still needed to hand-write their own parsing code.
+그렇지만, 여전히 사용자들은 직접 parsing code를 작성할 필요가 있습니다.
 
-As the system evolved, it acquired a number of other features and uses:
+시스템이 발전할수록, 많은 기능들과 사용법이 추가될겁니다:
 
-    Automatically-generated serialization and deserialization code avoided the need for hand parsing.
+자동생성된 직렬화/역직렬화 코드들을 손수 파싱해야할 일이 없어질 것입니다.
     In addition to being used for short-lived RPC (Remote Procedure Call) requests, people started to use protocol buffers as a handy self-describing format for storing data persistently (for example, in Bigtable).
     Server RPC interfaces started to be declared as part of protocol files, with the protocol compiler generating stub classes that users could override with actual implementations of the server's interface.
 
